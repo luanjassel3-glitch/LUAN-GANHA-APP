@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUAN GANHA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:25px}
+header h1{color:#32df91;font-size:32px}
+.card{
+ background:#1d293b;padding:20px;
+ border-radius:16px;margin:15px 0;
+}
+.saldo{font-size:32px;color:#32df91;font-weight:bold}
+button{
+ background:#20c879;color:#071c13;
+ border:0;padding:14px;border-radius:10px;
+ font-weight:bold;width:100%;margin-top:10px;
+}
+.tarefa{border-bottom:1px solid #35445a;padding:12px 0}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border-radius:9px;border:0;
+}
+nav{display:flex;gap:8px;margin:15px 0}
+nav button{font-size:12px}
+section{display:none}
+section.active{display:block}
+.small{color:#b5c2d3;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>LUAN GANHA</h1>
+<p>Faça tarefas e acompanhe seus ganhos!</p>
+</header>
+
+<div class="card">
+<p>Meu saldo demonstrativo</p>
+<div class="saldo" id="saldo">R$ 0,00</div>
+<p class="small">Valores de demonstração, sem pagamento real.</p>
+</div>
+
+<nav>
+<button onclick="abrir('inicio')">Início</button>
+<button onclick="abrir('tarefas')">Tarefas</button>
+<button onclick="abrir('saque')">PIX</button>
+</nav>
+
+<section id="inicio" class="active">
+<div class="card">
+<h2>Bem-vindo!</h2>
+<p>Ganhe créditos de demonstração completando tarefas.</p>
+</div>
+<div class="card">
+<h3>Como funciona?</h3>
+<p>1. Escolha uma tarefa.</p>
+<p>2. Complete a atividade.</p>
+<p>3. Acompanhe seus créditos.</p>
+</div>
+</section>
+
+<section id="tarefas">
+<div class="card">
+<h2>Minhas tarefas</h2>
+
+<div class="tarefa">
+<strong>Conheça o aplicativo</strong>
+<p>Recompensa: R$ 1,00 demonstrativo</p>
+<button onclick="ganhar(1,this)">Concluir tarefa</button>
+</div>
+
+<div class="tarefa">
+<strong>Explore as novidades</strong>
+<p>Recompensa: R$ 2,00 demonstrativo</p>
+<button onclick="ganhar(2,this)">Concluir tarefa</button>
+</div>
+
+<div class="tarefa">
+<strong>Conheça a área de tarefas</strong>
+<p>Recompensa: R$ 1,50 demonstrativo</p>
+<button onclick="ganhar(1.5,this)">Concluir tarefa</button>
+</div>
+</div>
+</section>
+
+<section id="saque">
+<div class="card">
+<h2>Solicitação PIX</h2>
+<p>Esta é apenas uma demonstração.</p>
+<input id="chave" placeholder="Chave PIX de teste">
+<input id="valor" type="number" placeholder="Valor do saque">
+<button onclick="solicitar()">Testar solicitação</button>
+<p id="resultado"></p>
+<p class="small">Nenhum PIX real será enviado. A integração financeira ainda precisa ser configurada.</p>
+</div>
+</section>
+
+<script>
+let saldo=0;
+
+function abrir(nome){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(nome).classList.add('active');
+}
+
+function ganhar(valor,botao){
+ if(botao.disabled)return;
+ saldo+=valor;
+ document.getElementById('saldo').innerText=
+ 'R$ '+saldo.toFixed(2).replace('.',',');
+ botao.innerText='Tarefa concluída';
+ botao.disabled=true;
+ botao.style.background='#64748b';
+}
+
+function solicitar(){
+ let valor=Number(document.getElementById('valor').value);
+ let chave=document.getElementById('chave').value;
+ let resultado=document.getElementById('resultado');
+
+ if(!chave||!valor||valor<=0){
+ resultado.innerText='Preencha os campos corretamente.';
+ return;
+ }
+
+ if(valor>saldo){
+ resultado.innerText='Saldo demonstrativo insuficiente.';
+ return;
+ }
+
+ resultado.innerText='Teste realizado! Nenhum pagamento foi enviado.';
+}
+</script>
+
+</body>
+</html>
