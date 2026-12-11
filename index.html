@@ -138,6 +138,19 @@ function solicitar(){
 
  resultado.innerText='Teste realizado! Nenhum pagamento foi enviado.';
 }
+</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDQbnKE-duBbeiF9dYoNZf7O5zdrhjYI8E",
+  authDomain: "luan-ganha-507a6.firebaseapp.com",
+  projectId: "luan-ganha-507a6",
+  storageBucket: "luan-ganha-507a6.firebasestorage.app",
+  messagingSenderId: "315759406243",
+  appId: "1:315759406243:web:5802a72a36eac6f4786316",
+  measurementId: "G-Z6CTCDW8E8"
+};const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 </script>
 
 </body>
